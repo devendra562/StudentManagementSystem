@@ -1,0 +1,72 @@
+<div class="section">
+  <div class="section-header">
+    <h2>Marks Management</h2>
+    <button class="btn-primary" (click)="toggleForm()">
+      {{ showForm ? 'Cancel' : 'Add Marks' }}
+    </button>
+  </div>
+
+  <div class="form-container" *ngIf="showForm">
+    <h3>{{ editingId ? 'Edit Marks' : 'Add New Marks' }}</h3>
+    <form [formGroup]="markForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Select Student:</label>
+        <select formControlName="studentId">
+          <option value="">-- Select Student --</option>
+          <option *ngFor="let student of students" [value]="student._id">
+            {{ student.rollNumber }} - {{ student.name }}
+          </option>
+        </select>
+        <div *ngIf="markForm.get('studentId')?.touched && markForm.get('studentId')?.invalid" class="error">Select a
+          student</div>
+      </div>
+
+      <div class="form-group">
+        <label>Select Subject:</label>
+        <select formControlName="subjectId">
+          <option value="">-- Select Subject --</option>
+          <option *ngFor="let subject of subjects" [value]="subject._id">
+            {{ subject.code }} - {{ subject.name }}
+          </option>
+        </select>
+        <div *ngIf="markForm.get('subjectId')?.touched && markForm.get('subjectId')?.invalid" class="error">Select a
+          subject</div>
+      </div>
+
+      <div class="form-group">
+        <label>Marks Obtained:</label>
+        <input type="number" formControlName="marksObtained" min="0">
+        <div *ngIf="markForm.get('marksObtained')?.touched && markForm.get('marksObtained')?.invalid" class="error">
+          Enter valid marks</div>
+      </div>
+
+      <button type="submit" class="btn-primary">{{ editingId ? 'Update' : 'Add' }} Marks</button>
+    </form>
+  </div>
+
+  <div class="table-container" *ngIf="!showForm">
+    <table>
+      <thead>
+        <tr>
+          <th>Serial Number</th>
+          <th>Student</th>
+          <th>Subject</th>
+          <th>Marks Obtained</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let mark of marks; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ getStudentName(mark.studentId) }}</td>
+          <td>{{ getSubjectName(mark.subjectId) }}</td>
+          <td>{{ mark.marksObtained }}</td>
+          <td>
+            <button class="btn-delete" (click)="deleteMark(mark._id!)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="marks.length === 0" class="no-data">No marks found</p>
+  </div>
+</div>

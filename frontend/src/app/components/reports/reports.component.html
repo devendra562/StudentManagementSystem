@@ -1,0 +1,66 @@
+<div class="section">
+  <div class="section-header">
+    <h2>Student Reports & Average Marks</h2>
+    <button class="btn-primary" (click)="loadReports()">Refresh Reports</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading reports...</div>
+
+  <div *ngIf="!loading && reports.length === 0" class="no-data">
+    No reports available. Please add students and marks first.
+  </div>
+
+  <div class="reports-container" *ngIf="!loading && reports.length > 0">
+    <div class="report-card" *ngFor="let report of reports">
+      <div class="report-header">
+        <h3>{{ report.student.name }}</h3>
+        <div class="student-info">
+          <p><strong>Roll No:</strong> {{ report.student.rollNumber }}</p>
+          <p><strong>Class:</strong> {{ report.student.class }}</p>
+          <p><strong>Email:</strong> {{ report.student.email }}</p>
+        </div>
+      </div>
+
+      <div class="marks-details" *ngIf="report.marks.length > 0">
+        <h4>Subject-wise Marks:</h4>
+        <table class="marks-table">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Marks Obtained</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let mark of report.marks">
+              <td>{{ getSubjectName(mark) }}</td>
+              <td>{{ mark.marksObtained }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="summary" *ngIf="report.marks.length > 0">
+        <div class="summary-item">
+          <span class="label">Total Subjects:</span>
+          <span class="value">{{ report.subjectCount }}</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Total Marks:</span>
+          <span class="value">{{ report.totalMarksObtained }}</span>
+        </div>
+        <div class="summary-item highlight">
+          <span class="label">Average Marks:</span>
+          <span class="value">{{ report.averageMarks }}</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Grade:</span>
+          <span class="value grade">{{ getGrade(report.averageMarks) }}</span>
+        </div>
+      </div>
+
+      <div class="no-marks" *ngIf="report.marks.length === 0">
+        <p>No marks recorded for this student yet.</p>
+      </div>
+    </div>
+  </div>
+</div>

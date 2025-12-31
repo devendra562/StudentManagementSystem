@@ -1,0 +1,76 @@
+<div class="section">
+  <div class="section-header">
+    <h2>Students Management</h2>
+    <button class="btn-primary" (click)="toggleForm()">
+      {{ showForm ? 'Cancel' : 'Add Student' }}
+    </button>
+  </div>
+
+  <div class="form-container" *ngIf="showForm">
+    <h3>{{ editMode ? 'Edit Student' : 'Add New Student' }}</h3>
+    <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Name:</label>
+        <input type="text" formControlName="name">
+        <div *ngIf="studentForm.get('name')?.touched && studentForm.get('name')?.invalid" class="error">Name is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email:</label>
+        <input type="email" formControlName="email">
+        <div *ngIf="studentForm.get('email')?.touched && studentForm.get('email')?.invalid" class="error">A valid email
+          is required</div>
+      </div>
+
+      <div class="form-group">
+        <label>Roll Number:</label>
+        <input type="text" formControlName="rollNumber">
+        <div *ngIf="studentForm.get('rollNumber')?.touched && studentForm.get('rollNumber')?.hasError('required')"
+          class="error">Roll number is required</div>
+        <div *ngIf="studentForm.get('rollNumber')?.touched && studentForm.get('rollNumber')?.hasError('pattern')"
+          class="error">Roll number must be numeric</div>
+      </div>
+
+      <div class="form-group">
+        <label>Class:</label>
+        <input type="text" formControlName="class">
+        <div *ngIf="studentForm.get('class')?.touched && studentForm.get('class')?.invalid" class="error">Class is
+          required</div>
+      </div>
+
+      <button type="submit" class="btn-primary">
+        {{ editMode ? 'Update' : 'Add' }} Student
+      </button>
+    </form>
+  </div>
+
+  <div class="table-container" *ngIf="!showForm">
+    <table>
+      <thead>
+        <tr>
+          <th>Serial Number</th>
+          <th>Roll Number</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Class</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of students; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ student.rollNumber }}</td>
+          <td>{{ student.name }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.class }}</td>
+          <td>
+            <button class="btn-edit" (click)="editStudent(student)">Edit</button>
+            <button class="btn-delete" (click)="deleteStudent(student._id!)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="students.length === 0" class="no-data">No students found</p>
+  </div>
+</div>

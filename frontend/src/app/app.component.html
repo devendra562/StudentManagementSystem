@@ -1,0 +1,34 @@
+<div class="container">
+  <header>
+    <h1>{{ title }}</h1>
+    <nav>
+      <button 
+        [class.active]="currentView === 'students'" 
+        (click)="setView('students')">
+        Students
+      </button>
+      <button 
+        [class.active]="currentView === 'subjects'" 
+        (click)="setView('subjects')">
+        Subjects
+      </button>
+      <button 
+        [class.active]="currentView === 'marks'" 
+        (click)="setView('marks')">
+        Marks
+      </button>
+      <button 
+        [class.active]="currentView === 'reports'" 
+        (click)="setView('reports')">
+        Reports
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <app-students *ngIf="currentView === 'students'"></app-students>
+    <app-subjects *ngIf="currentView === 'subjects'"></app-subjects>
+    <app-marks *ngIf="currentView === 'marks'"></app-marks>
+    <app-reports *ngIf="currentView === 'reports'"></app-reports>
+  </main>
+</div>

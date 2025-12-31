@@ -1,0 +1,61 @@
+<div class="section">
+  <div class="section-header">
+    <h2>Subjects Management</h2>
+    <button class="btn-primary" (click)="toggleForm()">
+      {{ showForm ? 'Cancel' : 'Add Subject' }}
+    </button>
+  </div>
+
+  <div class="form-container" *ngIf="showForm">
+    <h3>{{ editingId ? 'Edit Subject' : 'Add New Subject' }}</h3>
+    <form [formGroup]="subjectForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Subject Name:</label>
+        <input type="text" formControlName="name">
+        <div *ngIf="subjectForm.get('name')?.touched && subjectForm.get('name')?.hasError('required')" class="error">
+          Name is required
+        </div>
+        <div *ngIf="subjectForm.get('name')?.touched && subjectForm.get('name')?.hasError('pattern')" class="error">
+          Subject name must contain only alphabets</div>
+      </div>
+
+      <div class="form-group">
+        <label>Subject Code:</label>
+        <input type="text" formControlName="code">
+        <div *ngIf="subjectForm.get('code')?.touched && subjectForm.get('code')?.invalid" class="error">Code is required
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Maximum Marks:</label>
+        <input type="number" formControlName="maxMarks" min="0">
+        <div *ngIf="subjectForm.get('maxMarks')?.touched && subjectForm.get('maxMarks')?.invalid" class="error">Enter a
+          valid number</div>
+      </div>
+
+      <button type="submit" class="btn-primary">{{ editingId ? 'Update' : 'Add' }} Subject</button>
+    </form>
+  </div>
+
+  <div class="table-container" *ngIf="!showForm">
+    <table>
+      <thead>
+        <tr>
+          <th>Serial Number</th>
+          <th>Subject Code</th>
+          <th>Subject Name</th>
+          <th>Maximum Marks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let subject of subjects;   let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ subject.code }}</td>
+          <td>{{ subject.name }}</td>
+          <td>{{ subject.maxMarks }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="subjects.length === 0" class="no-data">No subjects found</p>
+  </div>
+</div>
